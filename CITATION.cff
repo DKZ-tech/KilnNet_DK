@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: >-
+  DRAFT citation metadata, prepared as part of public-release packaging.
+  This file was drafted without fabricating any detail not already
+  confirmed elsewhere in this project (see the notes below). DK: please
+  review every field before publishing this repository, in particular
+  the author list, affiliation, and ORCID, none of which could be
+  confirmed from the project's own files, and the DOI/date-released/
+  journal fields, which are intentionally left blank because the paper
+  is not yet published.
+title: >-
+  Long-Horizon Prediction of Industrial Rotary Kiln Dynamics Using Graph
+  Neural Networks: A Systematic Comparison of Physics-Informed Constraints
+  and Pushforward Training
+type: software
+authors:
+  - given-names: Dongkuan
+    family-names: Zhang
+    # NOTE: no affiliation, ORCID, or institutional email could be confirmed
+    # from any file in this project (the manuscript's own text has no
+    # author/affiliation block, consistent with blinded-review formatting).
+    # Add these only with DK's explicit input.
+license: Apache-2.0
+repository-code: https://github.com/DKZ-tech/KilnNet_DK
+# NOTE: date-released, version, and doi (for this CODE repository, and for
+# the accompanying manuscript) are intentionally omitted — the manuscript
+# is, as of this release, an unpublished journal submission with no
+# assigned DOI or publication date. Add these fields, and a
+# `preferred-citation` block with the article's full citation, once the
+# paper is accepted and a DOI exists. Do not fill them with placeholder
+# values in the meantime.
+references:
+  - type: dataset
+    title: >-
+      KilnNet: Dataset and Experiment Results for Long-Horizon GNN
+      Surrogate Modeling of an Industrial Rotary Kiln
+    authors:
+      - given-names: Dongkuan
+        family-names: Zhang
+    doi: 10.5281/zenodo.24864994
+    license: CC-BY-4.0
+    notes: >-
+      Companion dataset (processed 2D CFD data, mesh/topology/boundary
+      conditions, historical experiment metrics, and the one surviving
+      model checkpoint) deposited on Zenodo; see this repository's README
+      "Data" section.
+keywords:
+  - graph neural networks
+  - surrogate modeling
+  - autoregressive prediction
+  - multi-step rollout training
+  - physics-informed learning
+  - rotary kiln

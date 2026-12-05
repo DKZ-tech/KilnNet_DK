@@ -1,0 +1,25 @@
+# Conda/mamba environment matching the actual HPC training environment.
+# See ENVIRONMENT.md for sourcing/evidence and for an alternative pip-only
+# install (this is what hpc/setup_env.sh actually uses: micromamba only for
+# the Python interpreter + pip, with torch/PyG installed via pip).
+name: kiln
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10          # CONFIRMED: hpc/setup_env.sh, hpc/README.md
+  - pip
+  - pip:
+      - torch==2.1.2                 # CONFIRMED (see requirements.txt comments)
+      - torch-geometric==2.4.0       # CONFIRMED
+      # torch-scatter is required (directly imported by model/blocks.py and
+      # utils/physics.py). Install it from the PyG wheel index matching your
+      # torch+CUDA build; see ENVIRONMENT.md. It cannot be listed as a plain
+      # pip dependency here because the correct wheel depends on your CUDA
+      # version (or CPU-only).
+      - numpy>=1.26,<2.0             # CONFIRMED pin style; exact historical value 1.26.4
+      - h5py==3.6.0                  # UNVERIFIED for this project; inherited from upstream
+      - matplotlib                   # UNVERIFIED exact version
+      - opencv-python-headless       # UNVERIFIED exact version
+      - Pillow                       # UNVERIFIED exact version
+      - scipy>=1.7                   # UNVERIFIED exact version beyond this bound
+      - tqdm                         # UNVERIFIED exact version

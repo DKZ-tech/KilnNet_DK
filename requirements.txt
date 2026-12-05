@@ -1,0 +1,25 @@
+# Pins below reflect the actual HPC training/benchmark environment
+# (see hpc/README.md and hpc/setup_env.sh for the primary evidence, and
+# diagnostic_experiments/benchmark/speed_v100_A5_s42_cuda.json in the
+# companion Zenodo archive for a run-time-recorded confirmation of the
+# torch/torch_geometric/CUDA versions). See ENVIRONMENT.md for the full
+# picture and for packages below that are UNVERIFIED pins.
+#
+# torch_geometric's own companion packages (torch-scatter, torch-sparse)
+# are NOT listed here because pip cannot resolve them from PyPI alone for
+# a specific torch+CUDA build; install them from the PyG wheel index as
+# shown in ENVIRONMENT.md.
+
+torch==2.1.2          # CONFIRMED: hpc/README.md + benchmark JSON ("torch": "2.1.2+cu121")
+torch-geometric==2.4.0  # CONFIRMED: hpc/README.md + benchmark JSON ("torch_geometric": "2.4.0")
+numpy<2.0,>=1.26       # CONFIRMED pin style from hpc/setup_env.sh ("numpy<2.0"); exact historical
+                       # value recorded in hpc/README.md is 1.26.4
+h5py==3.6.0            # UNVERIFIED for the HPC run specifically; this is the version pinned in
+                       # the original upstream project's own requirements.txt, carried forward
+                       # unchanged. A reasonable compatible range is h5py>=3.6,<4.
+matplotlib             # UNVERIFIED exact version; any recent 3.x release used only for figure
+                       # generation, not for training/inference numerics.
+opencv-python-headless  # UNVERIFIED exact version; hpc/setup_env.sh installs this unpinned.
+Pillow                 # UNVERIFIED exact version; hpc/setup_env.sh installs this unpinned.
+scipy>=1.7             # UNVERIFIED exact version beyond this pre-existing lower bound.
+tqdm                   # UNVERIFIED exact version; cosmetic progress-bar dependency only.

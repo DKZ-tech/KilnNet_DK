@@ -1,0 +1,16 @@
+{
+  "n_interior": 4343,
+  "n_valid": 2213,
+  "n_untouched": 2130,
+  "coverage_pct": 50.9555606723463,
+  "n_frames": 20,
+  "top5_node_count": 110,
+  "pointwise_mean": 6.435059547424316,
+  "pointwise_median": 1.462648630142212,
+  "cv_raw_mean": 0.018220659345388412,
+  "cv_raw_median": 0.009067763574421406,
+  "cv_norm_mean": 9.7810697555542,
+  "cv_norm_median": 1.8422988653182983,
+  "pointwise_top5_pct": 94.25946807861328,
+  "cv_norm_top5_pct": 95.96920013427734
+}

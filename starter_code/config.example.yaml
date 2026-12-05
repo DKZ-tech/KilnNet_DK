@@ -1,0 +1,32 @@
+input_glob: "raw/kiln_section_*.csv"
+output_dir: "processed"
+
+# 文件名中最后一串数字会被当作时间步编号。
+delimiter: auto
+skiprows: 0
+
+# 运行 01_inspect_export.py 后，将实际列名填到右侧。
+columns:
+  x: "x-coordinate"
+  y: "y-coordinate"
+  z: "z-coordinate"
+  u: "x-velocity"
+  v: "y-velocity"
+  w: "z-velocity"
+  p: "static-pressure"
+  T: "temperature"
+
+# 截面平面定义。origin 为平面上一点；axis_direction 为窑轴方向；
+# normal 为截面法向。三者使用 Fluent 的全局坐标系。
+plane:
+  origin: [0.0, 0.0, 0.0]
+  axis_direction: [1.0, 0.0, 0.0]
+  normal: [0.0, 0.0, 1.0]
+
+# 坐标匹配容差 = coordinate_tolerance_relative * 截面包围盒对角线。
+coordinate_tolerance_relative: 1.0e-7
+
+# 删除异常长的 Delaunay 边，阈值 = median(edge_length) * edge_length_factor。
+# 若几何复杂或存在内部固体，必须结合区域标签人工复核。
+edge_length_factor: 2.5
+

@@ -1,0 +1,59 @@
+; ================================================================
+;  批量导出回转窑 plane-zx 截面多时间步数据（EnSight Case Gold）
+;  用法：在 Fluent 中 File -> Read -> Journal... 读入本文件
+;        或控制台输入  file/read-journal "本文件路径"
+;
+;  【前置条件】
+;  1. case 文件 case1_trans-1.cas.h5 已包含 plane-zx 截面
+;  2. 所有 dat 文件按 case1_trans-1-<时间步>.dat.h5 命名，位于同一目录
+;  3. 时间步从 0.20 到 106.00，间隔 0.20
+;
+;  【注意】本脚本有 TUI 语言环境依赖，如报错请检查
+;  ================================================================
+
+; ---------- 固定路径定义（用 scheme 变量，方便修改） ----------
+(define dat-dir "D:/Github_projects/meshGraphNets_pytorch/fluent_case")
+(define ens-dir "D:/Github_projects/meshGraphNets_pytorch/fluent_case")
+(define cas-file "case1_trans-1.cas.h5")
+
+; ---------- 主循环：遍历所有时间步 ----------
+; Fluent 的 TUI 不支持原生 for 循环遍历浮点数，这里用 scheme 的 do 循环
+; 时间步从 0.20 到 106.00，间隔 0.20，共 530 帧
+; 注意：Scheme 浮点累加会有精度误差，用整数步数控制更稳妥
+
+(define (num->2dp x)
+  ; 把浮点数格式化成两位小数，用于拼文件名（如 0.20, 106.00）
+  (let* ((s (number->string (inexact->exact (round (* x 100)))))
+         (len (string-length s)))
+    (if (= len 1)
+        (string-append "0.0" s)          ; 0.0 -> 0.0x
+        (if (= len 2)
+            (string-append "0." s)       ; 0x -> 0.xx
+            (string-append
+              (substring s 0 (- len 2))
+              "."
+              (substring s (- len 2) len))))))
+
+(define (export-frame step-index)
+  ; 由整数步数计算时间步 = step-index * 0.20（单位秒）
+  (let* ((t (* step-index 0.20))
+         (t-str (num->2dp t))
+         (dat-name (string-append dat-dir "/case1_trans-1-" t-str ".dat.h5"))
+         (ens-name (string-append ens-dir "/CASE1_TRANS-1-" t-str)))
+    ; 读入该帧数据（case 已在循环外读入，这里只读 dat 覆盖场数据）
+    (ti-menu-load-string (format #f "/file/read-data ~a" dat-name))
+    ; 导出 EnSight Case Gold
+    (ti-menu-load-string (format #f "/file/export/ensight-case-gold ~a () \"\" () no \"plane-zx\" () yes () no" ens-name))))
+
+; 读入 case 一次
+(ti-menu-load-string (format #f "/file/read-case ~a/~a" dat-dir cas-file))
+
+; 循环导出：step 从 1 到 530（对应 0.20 到 106.00）
+(do ((step 1 (+ step 1)))
+    ((> step 530))
+  (export-frame step))
+
+(display "==================================================")
+(newline)
+(display "全部 530 帧导出完成！")
+(newline)

@@ -1,0 +1,85 @@
+KilnNet
+Copyright 2026 Dongkuan Zhang
+
+This product includes software adapted from meshGraphNets_pytorch
+(https://github.com/echowve/meshGraphNets_pytorch), Copyright 2022
+Longxiang Jiang and contributors, used under the Apache License,
+Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+Upstream provenance
+--------------------
+This repository's git history was forked directly from
+echowve/meshGraphNets_pytorch at commit a65b609774f45093734bdef5dc06bff6afc44f6e
+("Update fpc.py", authored by Longxiang Jiang, 2022-09-21), which is confirmed
+(by exact commit-hash match against the live upstream repository's history, via
+the GitHub API, checked 2026-12-05) to be part of that project's own commit
+history. KilnNet-specific work begins with the commit that follows it
+("docs: rewrite README as KilnNet...", 2026-10-22). The upstream project has
+continued independently since the fork point (its current default branch is
+well past this point, including pull requests from other contributors); this
+project does not track or merge those later upstream changes.
+
+Upstream-derived files in this release, and their modification status
+-----------------------------------------------------------------------
+Determined by diffing this release's copies against the upstream tree at the
+fork-point commit identified above (commit a65b609). "Unmodified" means the
+diff is empty; "modified" means DK introduced concrete changes on top of the
+upstream file, described below.
+
+Unmodified copies of upstream files (no DK changes):
+  - model/__init__.py
+  - utils/__init__.py
+  - utils/noise.py
+  - utils/normalization.py
+  - dataset/fpc.py
+
+Upstream-derived files modified by DK (see the modification notice at the top
+of each file for what changed):
+  - model/blocks.py       (+28/-9 lines vs. upstream fork point)
+  - model/model.py        (+46/-21 lines vs. upstream fork point)
+  - model/simulator.py    (+55/-23 lines vs. upstream fork point)
+  - utils/utils.py        (+1/-1 line vs. upstream fork point; trivial)
+  - dataset/__init__.py   (+3/-1 lines vs. upstream fork point; added Kiln
+                            dataset imports alongside the original FPC ones)
+
+Everything else in this release (the physics-constraint modules
+utils/conservation.py, utils/integrator.py, utils/physics.py, utils/robust.py,
+utils/source_term.py; the kiln-specific dataset loader dataset/kiln.py; the
+training/evaluation/rollout/ablation orchestration scripts; the statistics,
+figure-generation, diagnostic, and test code; and the HPC submission
+templates) is original work written for the KilnNet project and has no
+upstream counterpart at the fork point.
+
+The upstream repository's own top-level entry-point scripts as they stood at
+the fork point (train.py, rollout.py, render_results.py, parse_tfrecord.py)
+were archived unchanged within the main KilnNet project tree during later
+repository reorganization and are not included in this public code release;
+the entry-point scripts included here (train_kiln_full.py, rollout_kiln.py,
+evaluate_kiln.py, run_ablation.py, and related tools/ scripts) are original,
+substantially larger DK-written scripts for the kiln use case, conceptually
+informed by the upstream scripts' overall train/rollout loop structure but not
+line-for-line derived from them.
+
+Upstream license and notices
+------------------------------
+The upstream repository's own LICENSE file (checked 2026-12-05) is the
+standard, unmodified Apache License, Version 2.0 text, with no project-specific
+copyright line filled into its appendix and no separate NOTICE file of its own.
+There is therefore no additional upstream attribution text, beyond what is
+recorded above, that Apache-2.0 Section 4(d) requires this NOTICE to carry
+forward.
+
+DK's original contributions
+-----------------------------
+Copyright 2026 Dongkuan Zhang. Covers, among other things: the A1-A6
+physics-informed constraint operators (pointwise/control-volume residual
+penalties, Huber loss variant, source-term modeling, AB2 integrator variant)
+and their combination; the A7 multi-step "pushforward" training framework and
+its B-series parameterization (rollout length, batch size, loss-placement
+variants); the kiln-specific dataset loader and data pipeline
+(starter_code/); the evaluation, statistical-aggregation, and
+figure-generation pipeline used in the accompanying manuscript; the HPC
+training/ablation orchestration and SLURM submission scripts; and the unit
+and diagnostic test suite. This copyright does not extend to the unmodified
+or upstream-derived files listed above, which remain attributed to the
+upstream project as described.
