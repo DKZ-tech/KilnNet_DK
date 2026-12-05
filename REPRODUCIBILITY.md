@@ -8,7 +8,7 @@ The original 3D Fluent simulation of the full rotary kiln (the source of the 2D 
 
 ## 2. Checkpoint survival: what's gone, what's not, and why that's confirmed rather than assumed
 
-Of 161 total training runs in the paper's campaign:
+Of 175 total training runs in the paper's campaign (the manuscript's Methods §2.6 states the full account as 140 main-comparison runs plus 14 noise-background controls plus the 21 combination runs = 175):
 
 | Run family | Total runs | Checkpoints that survive | Missing |
 |---|---|---|---|
@@ -16,9 +16,12 @@ Of 161 total training runs in the paper's campaign:
 | A7 Phase A (9 configs × 7 seeds, `b_series_v2`) | 63 | **1** (`B5l_s42`) | 62 |
 | A7 Phase B (4 configs × 7 seeds, `b_series_phaseb`) | 28 | 0 | 28 |
 | A7 + constraint combinations (3 configs × 7 seeds, `b_series_combo`) | 21 | 0 | 21 |
-| **Total** | **161** | **1** | **160** |
+| Noise-background controls (B1/B2, input-noise 0 and 0.1 m/s, otherwise A0) | 14 | 0 | 14 |
+| **Total** | **175** | **1** | **174** |
 
 No amount of searching recovers these: the directories that ever held them were never under git version control (checkpoints are `.gitignore`d), a full search of the machine that trained them — sibling folders, other drives, and the complete git history (which cannot contain files that were never tracked) — turned up nothing beyond this single file, and no Slurm stdout/stderr, TensorBoard log, or experiment-manifest file was ever retained either. Six additional `.pth` files exist in an unrelated `checkpoint/` folder in the original project tree; they predate the A0–A7 campaign by over a month, lack the `phys_config` metadata field the campaign's checkpoints carry, and were trained for 1–20 epochs versus the hundreds the campaign ran — they are early development artifacts, not results, and are **not included** in this release.
+
+The 14 noise-background control runs deserve their own note. They are the B1/B2 series (`hpc/b_series.sbatch`, Slurm job 6331363): input-noise standard deviation set to 0 m/s (B1) and 0.1 m/s (B2), otherwise identical to A0, 7 seeds each (42–48). The 0.02 m/s level is A0 itself, so only these two additional levels required 14 new runs. The project log records that their `metrics_test.json` files were checked seed-by-seed against disk at the time, so these runs were real and their numbers are not placeholders: B1 gives 122.57 ± 17.47 K and B2 gives 101.93 ± 7.70 K on the 100-step temperature RMSE, against A0's own 103.92 ± 7.97 K (these figures appear only in the manuscript's Supplementary Note N3, not in a main-text table or figure). Their `best.pth` and `metrics_test.json` files are not present in this release bundle and could not be recovered from the machine; they are listed above as 14 missing runs for that reason. This is the same pattern as the A7 Phase A/B losses described throughout this document, not a separate anomaly: checkpoint products from the original campaign were largely overwritten or removed during later repository reorganization, and only the single `B5l_s42` file survived.
 
 ### What specifically confirms the one surviving checkpoint (`B5l_s42`, i.e., A7's reference configuration)
 
@@ -60,4 +63,4 @@ population std (ddof=0) = 1.9220  <- matches the manuscript (23.62 ± 1.92)
 
 **Reproducible only for the one surviving checkpoint, otherwise requires retraining:**
 - Regenerating an actual predicted field (e.g., for a Figure-7-style prediction-vs-truth panel, or to re-verify a `metrics_test.json` entry from a live forward pass) is only possible for `B5l_s42` (A7, k=8/batch=1/last_only, seed 42) using the included checkpoint. The archived `rollout_comparison/A0_s42_rollout.pkl` and `A5_s42_rollout.pkl` are **pre-computed, static rollout dumps** from checkpoints that no longer exist (A0 and A5, seed 42) — they can still be used to reproduce the exact figure panels that used them, but they cannot be independently re-verified or regenerated, since the model weights that produced them are gone.
-- Every other individual configuration/seed's predicted field (all of A0–A6's 49 runs except the two static A0/A5 seed-42 dumps above, and all of A7's 160 missing runs) would require retraining from scratch using `train_kiln_full.py` with the configuration recovered in §2 above (or, for A0–A6, from the `run_config.json` files that do survive for seeds 42–44 in `zenodo_data/ablation_results/`).
+- Every other individual configuration/seed's predicted field (all of A0–A6's 49 runs except the two static A0/A5 seed-42 dumps above, the 14 noise-background runs, and all of A7's 112 runs — 63 Phase A, 28 Phase B, 21 combinations) would require retraining from scratch using `train_kiln_full.py` with the configuration recovered in §2 above (or, for A0–A6, from the `run_config.json` files that do survive for seeds 42–44 in `zenodo_data/ablation_results/`).
