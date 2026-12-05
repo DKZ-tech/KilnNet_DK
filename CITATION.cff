@@ -8,7 +8,7 @@ type: software
 authors:
   - given-names: Dongkuan
     family-names: Zhang
-    orcid: https://orcid.org/0000-0002-4916-1492
+    orcid: https://orcid.org/0009-0000-4584-7246
 license: Apache-2.0
 repository-code: https://github.com/DKZ-tech/KilnNet_DK
 references:
